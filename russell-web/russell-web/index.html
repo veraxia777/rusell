@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Russell Sándwich</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Anton&display=swap');
+
+  :root{
+    --cream:#FBF3E3;
+    --ink:#1B1611;
+    --orange:#F2661C;
+    --red:#D6281E;
+    --olive:#5C6B2E;
+    --line:rgba(27,22,17,0.12);
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--cream); color:var(--ink); font-family:'Archivo',sans-serif;}
+  h1,h2,h3{font-family:'Anton',sans-serif; font-weight:400; letter-spacing:0.01em; text-transform:uppercase;}
+  a{color:inherit; text-decoration:none;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 24px;}
+
+  .topbar{background:var(--ink); color:var(--cream); font-size:12px; font-weight:700; text-align:center; padding:8px 12px; letter-spacing:0.03em;}
+
+  nav{background:var(--cream); border-bottom:1px solid var(--line); position:sticky; top:0; z-index:50;}
+  .nav-top{display:flex; align-items:center; justify-content:space-between; height:70px; max-width:1180px; margin:0 auto; padding:0 24px;}
+  .brand-mark{display:flex; align-items:center; gap:12px; font-family:'Anton',sans-serif; font-size:26px; letter-spacing:0.02em;}
+  .brand-mark .logo{width:48px; height:48px; border-radius:50%; object-fit:cover; object-position:center; border:2px solid var(--orange); flex-shrink:0;}
+  .brand-mark span{color:var(--red);}
+  .nav-cta{background:var(--red); color:#fff; font-weight:800; padding:11px 22px; border-radius:6px; font-size:13px; font-family:'Anton',sans-serif; letter-spacing:0.03em;}
+  .nav-cats{
+    display:flex; gap:0; overflow-x:auto; width:100%;
+    background:var(--ink); border-top:2px solid var(--orange);
+  }
+  .nav-cats a{
+    font-family:'Anton',sans-serif; font-size:14px; letter-spacing:0.03em; text-transform:uppercase;
+    color:var(--cream); padding:13px 20px; white-space:nowrap; border-right:1px solid rgba(251,243,227,0.1); flex-shrink:0;
+  }
+  .nav-cats a:first-child{margin-left:max(24px, calc((100% - 1180px)/2 + 24px));}
+  .nav-cats a:hover{background:var(--orange); color:var(--ink);}
+
+  .hero-slider{position:relative; height:72svh; min-height:460px; overflow:hidden; background:var(--ink);}
+  .slide{position:absolute; inset:0; opacity:0; transition:opacity .6s ease;}
+  .slide.active{opacity:1;}
+  .slide-backdrop{position:absolute; inset:0; background-size:cover; background-position:center; filter:blur(28px) brightness(0.55) saturate(1.1); transform:scale(1.15);}
+  .slide-photo{position:absolute; inset:0; background-size:contain; background-repeat:no-repeat; background-position:center;}
+  .slide::after{content:""; position:absolute; inset:0; background:linear-gradient(0deg, rgba(27,22,17,0.92) 0%, rgba(27,22,17,0.05) 45%, rgba(27,22,17,0.05) 65%, rgba(27,22,17,0.55) 100%);}
+  .slide-content{position:absolute; left:0; right:0; bottom:0; padding:0 24px 32px; max-width:1180px; margin:0 auto; width:100%; color:#fff; z-index:2;}
+  .slide-tag{display:inline-block; background:var(--red); font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:0.06em; padding:6px 14px; border-radius:4px; margin-bottom:12px;}
+  .slide h1{font-size:clamp(26px,5.5vw,50px); line-height:1.02; margin-bottom:10px; max-width:600px; text-shadow:0 2px 10px rgba(0,0,0,0.5);}
+  .slide p{font-size:14.5px; max-width:440px; opacity:0.9; margin-bottom:18px; text-shadow:0 1px 6px rgba(0,0,0,0.5);}
+  .slide-cta{background:#fff; color:var(--ink); font-family:'Anton',sans-serif; letter-spacing:0.02em; padding:13px 24px; border-radius:6px; font-size:15px; display:inline-block;}
+  .slide-dots{position:absolute; bottom:16px; right:24px; display:flex; gap:8px; z-index:3;}
+  .slide-dots span{width:22px; height:3px; background:rgba(255,255,255,0.35); border-radius:2px;}
+  .slide-dots span.active{background:#fff;}
+
+  .apps-strip{background:var(--ink); padding:14px 0;}
+  .apps-strip .wrap{display:flex; align-items:center; justify-content:center; gap:24px; flex-wrap:wrap;}
+  .apps-strip span{color:var(--cream); font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; opacity:0.6;}
+  .apps-strip .chip{color:var(--cream); font-size:12.5px; font-weight:800; border:1px solid rgba(251,243,227,0.25); padding:7px 14px; border-radius:20px;}
+
+  section{padding:64px 0;}
+  .section-head{margin-bottom:28px;}
+  .section-head .tag{color:var(--red); font-weight:800; font-size:13px; letter-spacing:0.08em; text-transform:uppercase; margin-bottom:8px; display:block;}
+  .section-head h2{font-size:clamp(26px,4.5vw,38px);}
+
+  /* ---------- MENU TABS ---------- */
+  .tabs{display:flex; gap:8px; overflow-x:auto; padding-bottom:14px; margin-bottom:22px; border-bottom:2px solid var(--line);}
+  .tab-btn{flex-shrink:0; background:none; border:none; font-family:'Anton',sans-serif; font-size:13.5px; text-transform:uppercase; letter-spacing:0.02em; padding:10px 16px; border-radius:20px; cursor:pointer; color:rgba(27,22,17,0.55); white-space:nowrap;}
+  .tab-btn.active{background:var(--ink); color:var(--cream);}
+
+  .menu-list{background:#fff; border:1px solid var(--line); border-radius:14px; padding:6px; display:none;}
+  .menu-list.active{display:block;}
+  .m-row{display:flex; justify-content:space-between; align-items:flex-start; gap:16px; padding:15px 18px; border-bottom:1px solid var(--line);}
+  .m-row:last-child{border-bottom:none;}
+  .m-row .info h4{font-size:14.5px; font-weight:800;}
+  .m-row .info span{font-size:11.5px; color:rgba(27,22,17,0.5); display:block; margin-top:2px;}
+  .m-row .price{font-weight:800; font-size:14px; white-space:nowrap; text-align:right; flex-shrink:0;}
+  .m-row .price small{display:block; font-weight:600; font-size:10px; color:rgba(27,22,17,0.4); text-transform:uppercase;}
+  .cat-note{font-size:11px; color:rgba(27,22,17,0.45); padding:10px 18px 4px; font-style:italic;}
+
+  /* ---------- GALERIA ---------- */
+  .gallery-grid{display:grid; grid-template-columns:1.3fr 1fr; gap:16px;}
+  .gallery-grid img{width:100%; height:100%; object-fit:cover; border-radius:14px; display:block;}
+  .gallery-grid .g-big{aspect-ratio:4/3;}
+  .gallery-grid .g-small{aspect-ratio:4/5;}
+
+  /* ---------- SUCURSALES ---------- */
+  .stores{display:grid; grid-template-columns:repeat(3,1fr); gap:16px;}
+  .store-card{background:#fff; border:1px solid var(--line); border-radius:14px; padding:24px; display:flex; flex-direction:column; gap:10px;}
+  .store-card .badge{display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:800; text-transform:uppercase; color:var(--olive); letter-spacing:0.05em;}
+  .store-card .badge .dot{width:6px; height:6px; border-radius:50%; background:var(--olive);}
+  .store-card h3{font-size:22px;}
+  .store-card p{font-size:13px; color:rgba(27,22,17,0.55);}
+  .store-cta{margin-top:auto; background:var(--red); color:#fff; text-align:center; padding:12px; border-radius:8px; font-family:'Anton',sans-serif; letter-spacing:0.02em; font-size:14px;}
+  .store-cta.pending{background:var(--line); color:rgba(27,22,17,0.4); pointer-events:none;}
+
+  footer{background:var(--ink); color:var(--cream); padding:48px 0 26px;}
+  .foot-grid{display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:32px; margin-bottom:36px;}
+  .foot-grid h5{font-size:12px; text-transform:uppercase; letter-spacing:0.06em; color:var(--orange); margin-bottom:14px;}
+  .foot-grid a, .foot-grid p{display:block; font-size:13px; color:rgba(251,243,227,0.7); margin-bottom:8px;}
+  .foot-bottom{border-top:1px solid rgba(251,243,227,0.15); padding-top:20px; font-size:12px; color:rgba(251,243,227,0.45); text-align:center;}
+
+  .sticky-wa{
+    position:fixed; bottom:18px; right:18px; z-index:60; background:var(--red); color:#fff; font-weight:800;
+    padding:8px 22px 8px 8px; border-radius:40px; font-size:15px; box-shadow:0 8px 24px rgba(0,0,0,0.35);
+    display:flex; align-items:center; gap:12px; border:2px solid var(--ink);
+  }
+  .sticky-wa img{width:56px; height:56px; border-radius:50%; object-fit:cover; object-position:center; border:2px solid var(--cream); flex-shrink:0;}
+
+  @media (max-width:900px){ .stores{grid-template-columns:repeat(2,1fr);} .foot-grid{grid-template-columns:1fr 1fr;} .gallery-grid{grid-template-columns:1fr;} .gallery-grid .g-small{aspect-ratio:4/3;} }
+  @media (max-width:560px){ .stores{grid-template-columns:1fr;} .foot-grid{grid-template-columns:1fr;} .m-row{flex-direction:column; gap:2px;} .m-row .price{text-align:left;} }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-top">
+    <div class="brand-mark"><img class="logo" src="images/logo.png" alt="Russell">RUSSELL<span>.</span></div>
+    <a href="#sucursales" class="nav-cta">Pedir ahora</a>
+  </div>
+  <div class="nav-cats">
+    <a href="#menu">Empanadas</a><a href="#menu">Vienesas</a><a href="#menu">Churrascos</a><a href="#menu">Ass</a><a href="#menu">Hamburguesas</a><a href="#menu">Mechadas</a><a href="#menu">Chorillanas</a><a href="#sucursales">Sucursales</a>
+  </div>
+</nav>
+
+<div class="hero-slider" id="slider">
+  <div class="slide active">
+    <div class="slide-backdrop" style="background-image:url('images/hero-1.webp');"></div>
+    <div class="slide-photo" style="background-image:url('images/hero-1.webp');"></div>
+    <div class="slide-content">
+      <a href="#menu" class="slide-cta">Ver menú →</a>
+    </div>
+    <div class="slide-dots"><span class="active"></span><span></span><span></span></div>
+  </div>
+  <div class="slide">
+    <div class="slide-backdrop" style="background-image:url('images/hero-2.webp');"></div>
+    <div class="slide-photo" style="background-image:url('images/hero-2.webp');"></div>
+    <div class="slide-content">
+      <a href="#menu" class="slide-cta">Ver menú →</a>
+    </div>
+    <div class="slide-dots"><span></span><span class="active"></span><span></span></div>
+  </div>
+  <div class="slide">
+    <div class="slide-backdrop" style="background-image:url('images/hero-3.webp');"></div>
+    <div class="slide-photo" style="background-image:url('images/hero-3.webp');"></div>
+    <div class="slide-content">
+      <a href="#sucursales" class="slide-cta">Ver sucursales →</a>
+    </div>
+    <div class="slide-dots"><span></span><span></span><span class="active"></span></div>
+  </div>
+</div>
+
+<div class="apps-strip">
+  <div class="wrap">
+    <span>Pide también en</span>
+    <span class="chip">WhatsApp directo</span>
+    <span class="chip">Uber Eats</span>
+    <span class="chip">Rappi</span>
+    <span class="chip">PedidosYa</span>
+  </div>
+</div>
+
+<section id="menu">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="tag">Menú completo</span>
+      <h2>Elige tu categoría</h2>
+    </div>
+
+    <div class="tabs" id="tabs">
+      <button class="tab-btn active" data-tab="empanadas">Empanadas</button>
+      <button class="tab-btn" data-tab="vienesas">Vienesas</button>
+      <button class="tab-btn" data-tab="churrascos">Churrascos</button>
+      <button class="tab-btn" data-tab="ass">Ass</button>
+      <button class="tab-btn" data-tab="hamb-doble">Hamburguesa doble carne</button>
+      <button class="tab-btn" data-tab="hamb-americana">Hamburguesas americanas</button>
+      <button class="tab-btn" data-tab="mechadas">Mechadas</button>
+      <button class="tab-btn" data-tab="papas">Papas y extras</button>
+      <button class="tab-btn" data-tab="chorillanas">Chorillanas y bebidas</button>
+    </div>
+
+    <div class="menu-list active" id="empanadas">
+      <div class="m-row"><div class="info"><h4>3 empanadas de queso</h4></div><div class="price">$1.800</div></div>
+      <div class="m-row"><div class="info"><h4>3 sopaipillas</h4></div><div class="price">$1.000</div></div>
+    </div>
+
+    <div class="menu-list" id="vienesas">
+      <div class="m-row"><div class="info"><h4>Vienesa mayo</h4></div><div class="price">$2.800<small>$3.500 XL</small></div></div>
+      <div class="m-row"><div class="info"><h4>Vienesa italiana</h4><span>Tomate, palta y mayo</span></div><div class="price">$3.300<small>$4.000 XL</small></div></div>
+      <div class="m-row"><div class="info"><h4>Vienesa palta mayo</h4></div><div class="price">$3.100<small>$3.800 XL</small></div></div>
+      <div class="m-row"><div class="info"><h4>Vienesa tomate mayo</h4></div><div class="price">$3.000<small>$3.700 XL</small></div></div>
+      <div class="m-row"><div class="info"><h4>Vienesa brasileña</h4><span>Queso y palta</span></div><div class="price">$3.800<small>$4.500 XL</small></div></div>
+      <div class="m-row"><div class="info"><h4>Vienesa queso</h4></div><div class="price">$3.600<small>$4.300 XL</small></div></div>
+      <div class="m-row"><div class="info"><h4>Vienesa completa</h4><span>Chucrut, americana, palta, tomate y mayo</span></div><div class="price">$3.800<small>$4.500 XL</small></div></div>
+      <div class="m-row"><div class="info"><h4>Vienesa tocino, queso y mayo</h4></div><div class="price">$4.100<small>$4.700 XL</small></div></div>
+    </div>
+
+    <div class="menu-list" id="churrascos">
+      <div class="m-row"><div class="info"><h4>Churrasco mayo</h4></div><div class="price">$7.000</div></div>
+      <div class="m-row"><div class="info"><h4>Churrasco palta mayo</h4></div><div class="price">$7.400</div></div>
+      <div class="m-row"><div class="info"><h4>Churrasco tomate mayo</h4></div><div class="price">$7.200</div></div>
+      <div class="m-row"><div class="info"><h4>Churrasco italiana</h4><span>Tomate, palta y mayo</span></div><div class="price">$7.800</div></div>
+      <div class="m-row"><div class="info"><h4>Churrasco chacarera</h4><span>Tomate, porotos verdes, ají verde y mayo</span></div><div class="price">$7.800</div></div>
+      <div class="m-row"><div class="info"><h4>Churrasco barros luco</h4><span>Queso caliente</span></div><div class="price">$8.000</div></div>
+      <div class="m-row"><div class="info"><h4>Churrasco brasileño</h4><span>Queso y palta</span></div><div class="price">$8.200</div></div>
+      <div class="m-row"><div class="info"><h4>Churrasco de la casa</h4><span>Tocino, queso, cebolla, aceituna, champiñón, palta, tomate y mayo</span></div><div class="price">$9.800</div></div>
+      <div class="m-row"><div class="info"><h4>Churrasco a lo pobre</h4><span>Carne, cebolla y huevo</span></div><div class="price">$7.500</div></div>
+      <div class="m-row"><div class="info"><h4>Churrasco completo</h4><span>Chucrut, americana, tomate, palta y mayo</span></div><div class="price">$8.200</div></div>
+    </div>
+
+    <div class="menu-list" id="ass">
+      <div class="cat-note">Mismas variedades que los churrascos, formato Ass</div>
+      <div class="m-row"><div class="info"><h4>Ass mayo</h4></div><div class="price">$4.000<small>$5.000 XL</small></div></div>
+      <div class="m-row"><div class="info"><h4>Ass palta mayo</h4></div><div class="price">$4.400<small>$5.400 XL</small></div></div>
+      <div class="m-row"><div class="info"><h4>Ass tomate mayo</h4></div><div class="price">$4.200<small>$5.200 XL</small></div></div>
+      <div class="m-row"><div class="info"><h4>Ass italiano</h4><span>Tomate, palta y mayo</span></div><div class="price">$5.200<small>$6.200 XL</small></div></div>
+      <div class="m-row"><div class="info"><h4>Ass barros luco</h4><span>Carne y queso caliente</span></div><div class="price">$5.300<small>$6.300 XL</small></div></div>
+      <div class="m-row"><div class="info"><h4>Ass brasileño</h4><span>Carne, queso y palta</span></div><div class="price">$5.400<small>$6.400 XL</small></div></div>
+      <div class="m-row"><div class="info"><h4>Ass tocino, queso y cebolla</h4></div><div class="price">$5.500<small>$7.000 XL</small></div></div>
+      <div class="m-row"><div class="info"><h4>Ass completo</h4><span>Chucrut, americana, palta, tomate y mayo</span></div><div class="price">$5.400<small>$6.400 XL</small></div></div>
+    </div>
+
+    <div class="menu-list" id="hamb-doble">
+      <div class="cat-note">No incluyen papas fritas</div>
+      <div class="m-row"><div class="info"><h4>Hamburguesa mayo</h4></div><div class="price">$7.000</div></div>
+      <div class="m-row"><div class="info"><h4>Hamburguesa palta mayo</h4></div><div class="price">$7.400</div></div>
+      <div class="m-row"><div class="info"><h4>Hamburguesa tomate mayo</h4></div><div class="price">$7.200</div></div>
+      <div class="m-row"><div class="info"><h4>Hamburguesa italiana</h4><span>Tomate, palta y mayo</span></div><div class="price">$7.800</div></div>
+      <div class="m-row"><div class="info"><h4>Hamburguesa chacarera</h4><span>Tomate, porotos verdes, ají verde y mayo</span></div><div class="price">$7.800</div></div>
+      <div class="m-row"><div class="info"><h4>Hamburguesa barros luco</h4><span>Queso caliente</span></div><div class="price">$8.000</div></div>
+      <div class="m-row"><div class="info"><h4>Hamburguesa brasileño</h4><span>Queso y palta</span></div><div class="price">$8.200</div></div>
+      <div class="m-row"><div class="info"><h4>Hamburguesa de la casa</h4><span>Tocino, queso, cebolla, aceituna, champiñón, palta, tomate y mayo</span></div><div class="price">$9.800</div></div>
+      <div class="m-row"><div class="info"><h4>Hamburguesa a lo pobre</h4></div><div class="price">$7.500</div></div>
+    </div>
+
+    <div class="menu-list" id="hamb-americana">
+      <div class="cat-note">Todas incluyen papas fritas</div>
+      <div class="m-row"><div class="info"><h4>Bad Boys Russell</h4><span>Pan brioche, lechuga, tomate, pepinillos, cebolla, tocino, doble carne y queso cheddar</span></div><div class="price">$9.990</div></div>
+      <div class="m-row"><div class="info"><h4>Alemana Russell</h4><span>Pan brioche, aros de cebolla, tocino, doble carne y queso cheddar</span></div><div class="price">$9.990</div></div>
+      <div class="m-row"><div class="info"><h4>Cuarto de Russell</h4><span>Pan brioche, carne, cebolla, pepinillo y queso cheddar</span></div><div class="price">$7.990</div></div>
+      <div class="m-row"><div class="info"><h4>Triple carne Russell</h4><span>Pan brioche, triple carne, triple queso cheddar</span></div><div class="price">$8.990</div></div>
+    </div>
+
+    <div class="menu-list" id="mechadas">
+      <div class="m-row"><div class="info"><h4>Mechada mayo</h4></div><div class="price">$7.300</div></div>
+      <div class="m-row"><div class="info"><h4>Mechada palta mayo</h4></div><div class="price">$7.600</div></div>
+      <div class="m-row"><div class="info"><h4>Mechada tomate mayo</h4></div><div class="price">$7.400</div></div>
+      <div class="m-row"><div class="info"><h4>Mechada italiana</h4><span>Tomate, palta y mayo</span></div><div class="price">$8.000</div></div>
+      <div class="m-row"><div class="info"><h4>Mechada chacarera</h4><span>Tomate, porotos verdes, ají verde y mayo</span></div><div class="price">$8.000</div></div>
+      <div class="m-row"><div class="info"><h4>Mechada barros luco</h4><span>Queso caliente</span></div><div class="price">$8.200</div></div>
+      <div class="m-row"><div class="info"><h4>Mechada brasileño</h4><span>Queso y palta</span></div><div class="price">$8.500</div></div>
+      <div class="m-row"><div class="info"><h4>Mechada de la casa</h4><span>Tocino, queso, cebolla, aceituna, champiñón, palta, tomate y mayo</span></div><div class="price">$9.800</div></div>
+      <div class="m-row"><div class="info"><h4>Mechada a lo pobre</h4><span>Carne, cebolla y huevo</span></div><div class="price">$7.800</div></div>
+      <div class="m-row"><div class="info"><h4>Mechada completo</h4><span>Chucrut, americana, palta, tomate y mayo</span></div><div class="price">$8.500</div></div>
+    </div>
+
+    <div class="menu-list" id="papas">
+      <div class="m-row"><div class="info"><h4>Papas fritas</h4></div><div class="price">$3.800<small>chica</small></div></div>
+      <div class="m-row"><div class="info"><h4>Papas fritas medianas</h4></div><div class="price">$4.300</div></div>
+      <div class="m-row"><div class="info"><h4>Papas fritas grandes</h4></div><div class="price">$7.500</div></div>
+      <div class="m-row"><div class="info"><h4>Salchipapas chica</h4></div><div class="price">$4.800</div></div>
+      <div class="m-row"><div class="info"><h4>Salchipapas mediana</h4></div><div class="price">$5.300</div></div>
+      <div class="m-row"><div class="info"><h4>Salchipapas grande</h4></div><div class="price">$9.000</div></div>
+      <div class="cat-note">Extras</div>
+      <div class="m-row"><div class="info"><h4>Porción de queso</h4></div><div class="price">$1.500</div></div>
+      <div class="m-row"><div class="info"><h4>Lámina de tocino</h4></div><div class="price">$1.500</div></div>
+      <div class="m-row"><div class="info"><h4>Hamburguesa extra</h4></div><div class="price">$1.500</div></div>
+      <div class="m-row"><div class="info"><h4>Extra vegetales</h4></div><div class="price">$1.800</div></div>
+    </div>
+
+    <div class="menu-list" id="chorillanas">
+      <div class="cat-note">Chorillana para 3 personas — carnes a elección</div>
+      <div class="m-row"><div class="info"><h4>Chorillana Russell de la casa</h4><span>2 huevos, queso mozarella, champiñón, pimentón verde</span></div><div class="price">$20.000</div></div>
+      <div class="m-row"><div class="info"><h4>Chorillana Russell tradicional</h4><span>2 huevos, cebolla caramelizada</span></div><div class="price">$20.000</div></div>
+      <div class="m-row"><div class="info"><h4>Chorillana Russell Filimagno</h4><span>Choclo, queso mozarella, aceituna, palta</span></div><div class="price">$20.000</div></div>
+      <div class="cat-note">Chorillana para 5 personas</div>
+      <div class="m-row"><div class="info"><h4>Chorillana Russell de la casa</h4><span>3 huevos, queso mozarella, champiñón, pimentón verde</span></div><div class="price">$25.000</div></div>
+      <div class="m-row"><div class="info"><h4>Chorillana Russell tradicional</h4><span>3 huevos, cebolla caramelizada</span></div><div class="price">$25.000</div></div>
+      <div class="m-row"><div class="info"><h4>Chorillana Russell Filimagno</h4><span>Choclo, queso mozarella, aceituna, palta</span></div><div class="price">$25.000</div></div>
+      <div class="cat-note">Otros</div>
+      <div class="m-row"><div class="info"><h4>Aros de cebolla (5 un.)</h4></div><div class="price">$1.800</div></div>
+      <div class="m-row"><div class="info"><h4>Bebida lata</h4></div><div class="price">$1.500</div></div>
+      <div class="m-row"><div class="info"><h4>Bebida grande</h4></div><div class="price">$3.000</div></div>
+      <div class="m-row"><div class="info"><h4>Café / Té</h4></div><div class="price">$1.000</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="galeria" style="background:#fff; border-top:1px solid var(--line);">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="tag">Nuestras hamburguesas</span>
+      <h2>Así se ve en el local</h2>
+    </div>
+    <div class="gallery-grid">
+      <img class="g-big" src="images/gallery-1.webp" alt="Hamburguesas Russell Sándwich">
+      <img class="g-small" src="images/gallery-2.webp" alt="Hamburguesas americanas Russell Sándwich">
+    </div>
+  </div>
+</section>
+
+<section id="sucursales" style="background:#fff; border-top:1px solid var(--line);">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="tag">Sucursales</span>
+      <h2>Elige tu local en Rancagua</h2>
+    </div>
+    <div class="stores">
+      <div class="store-card"><span class="badge"><span class="dot"></span>Abierto 24 hrs</span><h3>Machalí</h3><p>Local principal, atención en local y para llevar.</p><a href="#" class="store-cta pending">WhatsApp (pendiente)</a></div>
+      <div class="store-card"><span class="badge"><span class="dot"></span>Abierto 24 hrs</span><h3>Villa Alameda</h3><p>Mismo menú, mismos precios.</p><a href="#" class="store-cta pending">WhatsApp (pendiente)</a></div>
+      <div class="store-card"><span class="badge"><span class="dot"></span>Abierto 24 hrs</span><h3>Kennedy</h3><p>Zona sur de Rancagua.</p><a href="https://wa.me/56967551281" class="store-cta" target="_blank">Pedir por WhatsApp</a></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><h5>Russell Sándwich</h5><p style="opacity:0.6;">Disfruta del mejor sabor. Rancagua, Chile.</p></div>
+      <div><h5>Menú</h5><a href="#menu">Vienesas</a><a href="#menu">Churrascos</a><a href="#menu">Hamburguesas</a></div>
+      <div><h5>Sucursales</h5><a href="#sucursales">Machalí</a><a href="#sucursales">Villa Alameda</a><a href="#sucursales">Kennedy</a></div>
+      <div><h5>Contacto</h5><a href="https://wa.me/56967551281">WhatsApp Kennedy</a><a href="#">Instagram · 21K</a></div>
+    </div>
+    <div class="foot-bottom">© 2026 Russell Sándwich — Mockup de propuesta de sitio web</div>
+  </div>
+</footer>
+
+<a href="https://wa.me/56967551281" class="sticky-wa" target="_blank"><img src="images/logo.png" alt="Russell Sándwich">Pedir ahora</a>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  let si = 0;
+  setInterval(() => {
+    slides[si].classList.remove('active');
+    si = (si + 1) % slides.length;
+    slides[si].classList.add('active');
+  }, 4200);
+
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.menu-list').forEach(m => m.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.tab).classList.add('active');
+    });
+  });
+</script>
+
+</body>
+</html>
